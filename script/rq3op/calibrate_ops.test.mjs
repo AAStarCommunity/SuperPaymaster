@@ -23,10 +23,12 @@ async function run(url, chain) {
   await vm.runInContext(`(async () => { ${guard} })()`, context);
   return calls;
 }
-for (const chain of [11155111, 11155420]) {
+for (const chain of [10, 11155111, 11155420]) {
   test(`accept local chain ${chain}`, async () => assert.equal(await run('http://127.0.0.1:18555', chain), 3));
 }
-test('reject other chain', async () => assert.rejects(run('http://127.0.0.1:18555', 31337), /chainId/));
+for (const chain of [31337, 8453]) {
+  test(`reject other chain ${chain}`, async () => assert.rejects(run('http://127.0.0.1:18555', chain), /chainId/));
+}
 for (const url of ['https://example.com', 'http://localhost:18555', 'http://127.0.0.1:18555@evil.test']) {
   test(`reject URL ${url}`, async () => assert.rejects(run(url, 11155420), /fork URL/));
 }
