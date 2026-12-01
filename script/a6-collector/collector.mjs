@@ -710,6 +710,9 @@ async function attemptInner(arm, idx, tripletIndex, passportStart, st) {
   return r;
 }
 
+// Read by runFirstUse(), which the top-level try below awaits: declared here so it is initialised before that call.
+const FIRST_USE_ARMS = ['SP','VPM','TPM'];
+
 // ── main ──────────────────────────────────────────────────────────────────────────────────
 let exitCode = 1;
 let stop = null;
@@ -993,8 +996,6 @@ async function assertFirstUseFresh(signed) {
     activeRow.tx = {hash};
   }
 }
-
-const FIRST_USE_ARMS = ['SP','VPM','TPM'];
 
 async function runFirstUse() {
   const block = await runtime.refreshPin();

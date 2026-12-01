@@ -14,7 +14,8 @@ import { accumulateSlotWait, waitForSlot } from './window-schedule.mjs';
 const script = 'script/a6-collector/collector.mjs';
 const src = readFileSync(script,'utf8');
 const between = (a,b) => src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a)));
-const helpers = src.slice(src.indexOf('function firstUsePlans()'));
+// FIRST_USE_ARMS is declared above the top-level try (TDZ fix); take that exact line from the source.
+const helpers = src.match(/^const FIRST_USE_ARMS = .*$/m)[0] + '\n' + src.slice(src.indexOf('function firstUsePlans()'));
 const attempt = between('async function attempt(', 'async function attemptInner(');
 const readAB = between('async function readAB(', 'async function rawCall(');
 const stop = between('class Stop extends Error', '// ── A/B read-backs');
