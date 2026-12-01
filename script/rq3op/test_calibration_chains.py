@@ -115,16 +115,17 @@ class DeployLiveConfigKeys(unittest.TestCase):
 
 class CalibrationChains(unittest.TestCase):
     def test_fork_parameters(self):
-        for chain, hardfork, flags in [(11155111, 'amsterdam', []), (11155420, 'op:karst', ['--optimism'])]:
+        for chain, hardfork, flags in [(10, 'op:karst', ['--optimism']), (11155111, 'amsterdam', []), (11155420, 'op:karst', ['--optimism'])]:
             self.assertEqual(c.fork_parameters(chain), dict(hardfork=hardfork, flags=flags))
-        with self.assertRaisesRegex(SystemExit, 'STOP'):
-            c.fork_parameters(31337)
+        for unknown in (31337, 8453):
+            with self.subTest(unknown=unknown), self.assertRaisesRegex(SystemExit, 'STOP'):
+                c.fork_parameters(unknown)
 
     def test_start_uses_chain_parameters_without_launching_anvil(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)
             (path/'upstream').write_text('unused-test-upstream')
-            for chain in (11155111, 11155420):
+            for chain in (10, 11155111, 11155420):
                 fork = c.Fork(18555)
                 with patch.object(c.subprocess, 'Popen') as popen, patch.object(c.threading, 'Thread'), patch.object(c, 'choose_port', return_value=18555), patch.object(c.Fork, '__call__', side_effect=lambda method, params: {'eth_chainId': hex(chain), 'web3_clientVersion': 'anvil/v1', 'anvil_nodeInfo': {'forkConfig': {'forkBlockNumber': 123}}}[method]):
                     popen.return_value.poll.return_value = None
@@ -132,21 +133,21 @@ class CalibrationChains(unittest.TestCase):
                     argv = popen.call_args.args[0]
                     self.assertEqual(argv[argv.index('--chain-id') + 1], str(chain))
                     self.assertEqual(argv[argv.index('--hardfork') + 1], c.fork_parameters(chain)['hardfork'])
-                    self.assertEqual('--optimism' in argv, chain == 11155420)
+                    self.assertEqual('--optimism' in argv, chain in (10, 11155420))
             with patch.object(c.subprocess, 'Popen') as popen:
                 with self.assertRaisesRegex(SystemExit, 'STOP'):
                     c.Fork(18555).start(path/'missing', 123, path/'log', 31337)
                 popen.assert_not_called()
 
     def test_derive_chain_guard(self):
-        for chain in (11155111, 11155420):
+        for chain in (10, 11155111, 11155420):
             d.validate_chain(chain, chain)
-        for cfg, pin in [(31337, 31337), (11155111, 11155420)]:
+        for cfg, pin in [(31337, 31337), (11155111, 11155420), (10, 11155420)]:
             with self.assertRaisesRegex(SystemExit, 'STOP'):
                 d.validate_chain(cfg, pin)
 
     def test_probe_defaults_and_override_refusal(self):
-        for chain in (11155111, 11155420):
+        for chain in (10, 11155111, 11155420):
             self.assertEqual(probe.case_parameters({}, chain), c.fork_parameters(chain))
         for case in ({'flags': ['--chain-id', '31337']}, {'hardfork': 'amsterdam'}):
             with self.assertRaisesRegex(SystemExit, 'STOP'):
@@ -155,7 +156,7 @@ class CalibrationChains(unittest.TestCase):
     def test_provisional_identity(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp)
-            for chain in (11155111, 11155420):
+            for chain in (10, 11155111, 11155420):
                 raw = json.dumps(dict(superPaymaster='0x123', commit='abc')).encode()
                 (p/'config').write_bytes(raw)
                 args = SimpleNamespace(chain=chain, config=p/'config', pin=123, pin_hash='0xabc', evidence=p/'evidence', out=p/'cal', evidence_rel='evidence')
@@ -166,6 +167,9 @@ class CalibrationChains(unittest.TestCase):
                 self.assertIn(str(chain), evidence['label'])
                 self.assertIn(hashlib.sha256(raw).hexdigest(), evidence['label'])
                 self.assertEqual(evidence['fork'], c.fork_parameters(chain))
+            label = c.rehearsal_label(p/'config', 10)
+            self.assertIn('OP Mainnet', label)
+            self.assertIn('chainId=10', label)
 
     def test_deployment_planner_unchanged(self):
         root = Path(__file__).resolve().parents[2]

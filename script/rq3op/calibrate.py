@@ -37,9 +37,11 @@ HERE = Path(__file__).resolve().parent
 ANVIL_171 = Path.home()/'.foundry/versions/v1.7.1/anvil'
 ANVIL_NIGHTLY = Path.home()/'Dev/aastar/tools/foundry-rams/nightly-4e8874b/anvil'
 FORK_PARAMETERS = {
+    10: dict(hardfork='op:karst', flags=['--optimism']),
     11155111: dict(hardfork='amsterdam', flags=[]),
     11155420: dict(hardfork='op:karst', flags=['--optimism']),
 }
+CHAIN_NAMES = {10: 'OP Mainnet', 11155111: 'Sepolia', 11155420: 'OP Sepolia'}
 
 
 def fork_parameters(chain):
@@ -51,7 +53,7 @@ def fork_parameters(chain):
 def rehearsal_label(config, chain):
     raw = Path(config).read_bytes()
     fork_parameters(chain)
-    name = 'OP Sepolia' if chain == 11155420 else 'Sepolia'
+    name = CHAIN_NAMES[chain]
     return f'REHEARSAL ONLY / fork measurement; {name} chainId={chain}; config sha256={sha(raw)}; not for reuse'
 
 NEUTRAL_KEEPER = '0x000000000000000000000000000000000000c0de'

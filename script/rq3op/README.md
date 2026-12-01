@@ -99,7 +99,8 @@ do not need a `chainId` key. Derivation checks both providers against this chain
 the fork checks its RPC chain ID, and the checker binds the config to this chain.
 Supported fork rules are centralized in `calibrate.py`: Sepolia `11155111` uses
 `--chain-id 11155111 --hardfork amsterdam`; OP Sepolia `11155420` uses
-`--chain-id 11155420 --hardfork op:karst --optimism`. Unknown chains STOP.
+`--chain-id 11155420 --hardfork op:karst --optimism`; OP Mainnet `10` uses
+`--chain-id 10 --hardfork op:karst --optimism`. Unknown chains STOP.
 OP `op:karst` is accepted by nightly `4e8874b` anvil. Never replace the real chain
 ID with `31337`. OP Sepolia has a 2-second block time and a base fee around 250 wei;
 actual fee inputs come from the pin. Anvil's Optimism execution accounts for L1
