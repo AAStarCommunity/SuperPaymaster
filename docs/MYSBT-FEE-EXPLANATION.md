@@ -301,7 +301,6 @@ gtokenStaking.configureLocker(
 - 协议升级开发
 - 安全审计
 - 社区激励
-- Bug bounty
 
 ## 📚 相关文档
 
