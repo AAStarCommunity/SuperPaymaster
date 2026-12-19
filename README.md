@@ -319,7 +319,7 @@ For secure mainnet deployment with Foundry Keystore, see [Deployment Guide](./do
 
 ### Security & Audits
 - [Security Policy](./docs/SECURITY.md) — Vulnerability reporting
-- [Security PGP](./docs/SECURITY_PGP.md) — PGP keys & bug bounty
+- [Reporting guidelines](./docs/SECURITY_PGP.md) — Scope and PGP key requests
 - [Challenger Review](./docs/challenger-review-2026-03-26.md) — Adversarial review report
 - [Kimi AI Audit Report](./docs/Kimi_SuperPaymaster_Full_Audit_Report.md) — Full security audit
 - [Codeex Audit](./docs/codeex-audit-2026-03-20.md) — Static analysis & doc consistency audit
@@ -575,7 +575,7 @@ forge test
 - [MySBT API](./docs/API_MYSBT.md)
 
 ### 安全与审计
-- [安全策略](./docs/SECURITY.md) | [安全 PGP](./docs/SECURITY_PGP.md)
+- [安全策略](./docs/SECURITY.md) | [漏洞报告范围与 PGP 密钥申请](./docs/SECURITY_PGP.md)
 - [对抗性审查](./docs/challenger-review-2026-03-26.md) | [Kimi AI 审计](./docs/Kimi_SuperPaymaster_Full_Audit_Report.md)
 - [Codeex 审计](./docs/codeex-audit-2026-03-20.md)
 

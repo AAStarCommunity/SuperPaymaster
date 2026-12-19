@@ -50,17 +50,6 @@ The following contracts are in scope:
 - Off-chain infrastructure
 - Already known issues
 
-## Bug Bounty Program
-
-We offer rewards for responsible disclosure:
-
-| Severity | Reward |
-|----------|--------|
-| Critical | Up to $10,000 |
-| High | Up to $5,000 |
-| Medium | Up to $1,000 |
-| Low | Up to $200 |
-
 ### Severity Classification
 
 **Critical**:
@@ -208,17 +197,6 @@ We offer rewards for responsible disclosure:
 - 前端应用
 - 链下基础设施
 - 已知问题
-
-## 漏洞赏金计划
-
-我们为负责任的披露提供奖励：
-
-| 严重程度 | 奖励 |
-|----------|------|
-| 严重 | 最高 $10,000 |
-| 高 | 最高 $5,000 |
-| 中 | 最高 $1,000 |
-| 低 | 最高 $200 |
 
 ### 严重程度分类
 
