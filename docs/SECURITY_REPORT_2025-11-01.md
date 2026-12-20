@@ -368,7 +368,6 @@ function stake() {
 
 **Security Team**: security@aastar.io
 **Emergency**: [Emergency Multisig]
-**Bug Bounty**: [Coming Soon]
 
 ---
 

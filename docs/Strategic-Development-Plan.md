@@ -226,13 +226,11 @@ Agent 在 Sepolia 注册身份 NFT
 
 **目标**: 在 3 个月内获得 100 个活跃开发者/社区
 
-**策略 1: 黑客松 + Bounty (Week 1-4)**
+**策略 1: 开发者社区活动 (Week 1-4)**
 
 | 活动 | 目标人数 | 方式 |
 |------|---------|------|
-| ETHGlobal hackathon 赞助 | 20 | 提供 bounty track |
 | Gitcoin Grant Round | 10 | 作为公共物品申请 |
-| Devfolio bounty | 15 | "Best Agent Payment Integration" |
 | 社区 coding challenge | 10 | 内部社区活动 |
 
 **策略 2: 开发者内容 (Week 2-8)**
@@ -253,11 +251,7 @@ Agent 在 Sepolia 注册身份 NFT
 | Pimlico | 作为 paymaster 选项之一 | 5 |
 | 小型 DAO (3-5 个) | 社区 Operator 试点 | 15 |
 
-**达成路径**:
-```
-Hackathon 55 + Content 引流 15 + 合作集成 45 = 115 开发者
-其中转化为活跃用户: ~100 (88% 转化，因为目标群体精准)
-```
+社区活动预计触达 20 人，内容引流 15 人，合作集成 45 人，合计 80 人。即使全部转化，距离 100 名活跃开发者的目标仍差 20 人。
 
 ### 5.3 社区运营节奏
 
@@ -302,7 +296,6 @@ Hackathon 55 + Content 引流 15 + 合作集成 45 = 115 开发者
 
 - [ ] Community Operator Dashboard v0.1
 - [ ] Agent Payment Gateway MCP Server
-- [ ] 第 1 个 hackathon bounty track
 - [ ] 50 个活跃开发者
 - [ ] Optimism 主网部署
 

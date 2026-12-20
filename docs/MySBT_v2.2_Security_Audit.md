@@ -467,7 +467,6 @@ Before mainnet deployment:
 1. **Formal Audit**: Trail of Bits, OpenZeppelin, or Consensys Diligence
 2. **Economic Analysis**: Game theory review of reputation system
 3. **The Graph Subgraph Audit**: Ensure mapping logic is correct
-4. **Bug Bounty**: Immunefi program for responsible disclosure
 
 ---
 

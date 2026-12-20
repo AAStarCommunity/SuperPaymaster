@@ -399,7 +399,6 @@ echidna-test . --contract InvariantTests
 1. 内部审计
 2. Slither 扫描
 3. 外部专业审计（至少2家）
-4. Bug Bounty（HackerOne）
 
 **借鉴**:
 ```bash
@@ -482,7 +481,6 @@ jobs:
 ### 长期（审计前）
 
 - [ ] 外部专业审计（预算 $20k-50k）
-- [ ] Bug Bounty 计划（Immunefi）
 - [ ] 形式化验证（关键合约）
 
 ---
