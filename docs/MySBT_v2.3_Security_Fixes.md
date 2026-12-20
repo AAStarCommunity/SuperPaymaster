@@ -473,7 +473,6 @@ forge script script/DeployMySBT_v2.3.s.sol \
 **前置条件**:
 - [ ] Sepolia测试完成
 - [ ] 外部审计通过 (Trail of Bits/OpenZeppelin)
-- [ ] Bug Bounty 运行2周无严重问题
 - [ ] 社区投票通过
 
 ---

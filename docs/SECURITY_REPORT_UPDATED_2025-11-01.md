@@ -360,7 +360,6 @@ Error: Input file not found 'foundry-config.json'
 
 **安全团队**: security@aastar.io
 **应急响应**: [Emergency Multisig]
-**漏洞赏金**: [Coming Soon]
 
 ---
 
